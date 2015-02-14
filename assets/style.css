@@ -1,0 +1,24 @@
+body{
+	background:#f7f7f7;
+	padding-bottom:60px;
+}
+
+article h2 a{
+	color:#2c3e50;
+}
+
+article h2 a:hover{
+	color:#e74c3c;
+	text-decoration:none;
+}
+
+.entrada-contenido{
+	font-size:16px;
+	line-height:1.8;
+}
+
+.footer{
+	padding:20px 0;
+	border-top:1px solid #ddd;
+	margin-top:40px;
+}
