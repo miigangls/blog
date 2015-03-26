@@ -39,3 +39,17 @@ function slugify($text){
 function format_date($date){
 	return date('d/m/Y', strtotime($date));
 }
+
+/* Recorta un texto por palabras completas */
+function excerpt($text, $length = 220){
+
+	if(strlen($text) <= $length){
+		return $text;
+	}
+
+	$cut = substr($text, 0, $length);
+	$cut = substr($cut, 0, strrpos($cut, ' '));
+
+	return rtrim($cut, '.,;:');
+
+}

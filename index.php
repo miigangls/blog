@@ -37,7 +37,7 @@ require __DIR__.'/views/header.php';
 					<i class="fa fa-user"></i> <?php echo e($post['author_name']) ?> —
 					<i class="fa fa-calendar"></i> <?php echo format_date($post['created_at']) ?>
 				</p>
-				<p><?php echo e(substr($post['body'], 0, 220)) ?>...</p>
+				<p><?php echo e(excerpt($post['body'], 220)) ?>...</p>
 				<a href="post.php?id=<?php echo $post['id'] ?>" class="btn btn-primary btn-sm">
 					Leer más <i class="fa fa-arrow-right"></i>
 				</a>
