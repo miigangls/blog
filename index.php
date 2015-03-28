@@ -8,7 +8,17 @@ require_once __DIR__.'/app/config.php';
 require_once __DIR__.'/app/helpers.php';
 require_once __DIR__.'/app/models/Post.php';
 
-$posts = Post::all();
+$perPage = 5;
+$page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
+
+$total = Post::count();
+$pages = max(1, ceil($total / $perPage));
+
+if($page > $pages){
+	$page = $pages;
+}
+
+$posts = Post::page($page, $perPage);
 
 $pageTitle = 'Inicio';
 
@@ -44,6 +54,20 @@ require __DIR__.'/views/header.php';
 			</div>
 		</article>
 	<?php endforeach ?>
+
+	<?php if($pages > 1): ?>
+		<nav>
+			<ul class="pager">
+				<li class="<?php echo $page <= 1 ? 'disabled' : '' ?>">
+					<a href="index.php?page=<?php echo $page - 1 ?>">&larr; Anteriores</a>
+				</li>
+				<li class="text-muted">Página <?php echo $page ?> de <?php echo $pages ?></li>
+				<li class="<?php echo $page >= $pages ? 'disabled' : '' ?>">
+					<a href="index.php?page=<?php echo $page + 1 ?>">Siguientes &rarr;</a>
+				</li>
+			</ul>
+		</nav>
+	<?php endif ?>
 
 </div>
 
