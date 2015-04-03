@@ -159,7 +159,7 @@ require __DIR__.'/../views/header.php';
 <div class="container">
 
 	<div class="page-header clearfix">
-		<h1 class="pull-left">Entradas</h1>
+		<h1 class="pull-left">Entradas <small><?php echo count($posts) ?> publicada<?php echo count($posts) == 1 ? '' : 's' ?></small></h1>
 		<div class="pull-right" style="margin-top: 25px">
 			<span class="text-muted">Hola, <?php echo e($_SESSION['user_name']) ?></span>
 			<a href="index.php?action=new" class="btn btn-success btn-sm">
